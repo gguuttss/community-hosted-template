@@ -1,0 +1,27 @@
+{
+  "service": {
+    "name": "Scrypto Academy",
+    "originalDomain": "academy.radixdlt.com",
+    "description": "The options below are maintained independently by Radix community members."
+  },
+  "options": [
+    {
+      "name": "Scrypto 101",
+      "url": "https://scrypto101.vercel.app",
+      "maintainer": "Radix Community",
+      "description": "Complete Scrypto 101 course with all lessons and quizzes.",
+      "icon": "https://scrypto101.vercel.app/favicon.ico",
+      "repo": "https://github.com/gguuttss/scrypto101"
+    },
+    {
+      "name": "Scrypto 101 (Mirror)",
+      "url": "https://scrypto101.vercel.app",
+      "maintainer": "Radix Community",
+      "description": "Mirror of the Scrypto 101 course content.",
+      "icon": "book"
+    }
+  ],
+  "footer": {
+    "note": "These community-hosted options are not officially maintained by the Radix Foundation."
+  }
+}

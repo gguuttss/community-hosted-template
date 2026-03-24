@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="This service has moved to community hosting. Find community-maintained alternatives below.">
+  <meta property="og:title" content="Community Hosted">
+  <meta property="og:description" content="This service has moved to community hosting. Find community-maintained alternatives below.">
+  <meta property="og:type" content="website">
+  <title>Community Hosted</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #f6f6f4;
+      color: #1a1a1a;
+      font-family: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+
+    .header-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a1a;
+      letter-spacing: -0.01em;
+    }
+
+    .header-icon {
+      width: 14px;
+      height: 14px;
+      stroke: #777;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .header-domain {
+      font-size: 12px;
+      color: #666;
+      font-family: ui-monospace, "Cascadia Code", "Fira Code", monospace;
+      letter-spacing: -0.02em;
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 56px 0 80px;
+    }
+
+    .service-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #999;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: #111;
+    }
+
+    .description {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.65;
+      margin-bottom: 40px;
+    }
+
+    .options-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #777;
+      margin-bottom: 12px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      position: relative;
+      display: block;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 10px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      cursor: pointer;
+    }
+
+    .option:hover {
+      border-color: rgba(0,0,0,0.12);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      transform: translateY(-1px);
+    }
+
+    .option:focus-visible {
+      outline: 2px solid #111;
+      outline-offset: 2px;
+    }
+
+    .option-header {
+      display: flex;
+      align-items: start;
+      gap: 14px;
+    }
+
+    .option-icon {
+      width: 36px;
+      height: 36px;
+      margin-top: 4px;
+      border-radius: 8px;
+      background: #f4f4f2;
+      border: 1px solid rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .option-icon img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .option-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: #888;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .option-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .option-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .option-name {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .option-arrow {
+      width: 18px;
+      height: 18px;
+      stroke: #ccc;
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+      transition: stroke 0.2s, transform 0.2s;
+    }
+
+    .option:hover .option-arrow {
+      stroke: #1a1a1a;
+      transform: translateX(3px);
+    }
+
+    .option-desc {
+      font-size: 14px;
+      color: #777;
+      line-height: 1.55;
+    }
+
+    .option-maintainer {
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 2px;
+    }
+
+    .option-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .option-repo {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.08);
+      color: #999;
+      text-decoration: none;
+      background: #fafafa;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .option-repo:hover {
+      border-color: rgba(0,0,0,0.15);
+      color: #1a1a1a;
+      background: #f0f0f0;
+    }
+
+    .option-repo svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      padding: 0;
+      background: rgba(255,255,255,0.5);
+    }
+
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: #777;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+      color: #777;
+      font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 26px; }
+      main { padding: 40px 0 56px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="header-badge"><svg class="header-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7L7 17M17 7H8M17 7v9"/></svg>Community Hosted</span>
+      <span class="header-domain" id="header-domain"></span>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="content" class="loading">Loading...</div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p class="footer-note" id="footer-note"></p>
+    </div>
+  </footer>
+
+  <script>
+    async function init() {
+      try {
+        const res = await fetch('./config.json');
+        if (!res.ok) throw new Error('Failed to load config');
+        render(await res.json());
+      } catch (e) {
+        document.getElementById('content').textContent = 'Could not load configuration.';
+      }
+    }
+
+    const ICONS = {
+      book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z"/>',
+      code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+      globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+      server: '<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><circle cx="6" cy="6" r="1"/><circle cx="6" cy="18" r="1"/>',
+      archive: '<path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>',
+      graduation: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>',
+      link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+      doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+    };
+
+    function iconHtml(icon) {
+      if (!icon) return '';
+      if (ICONS[icon]) return `<div class="option-icon"><svg viewBox="0 0 24 24">${ICONS[icon]}</svg></div>`;
+      return `<div class="option-icon"><img src="${esc(icon)}" alt=""></div>`;
+    }
+
+    function render({ service, options, footer }) {
+      document.title = `${service.name} \u2014 Community Hosted`;
+      document.querySelector('meta[name="description"]').content = service.description;
+      document.querySelector('meta[property="og:title"]').content = `${service.name} \u2014 Community Hosted`;
+      document.querySelector('meta[property="og:description"]').content = service.description;
+      document.getElementById('header-domain').textContent = service.originalDomain;
+
+      const optionsHtml = options.map(opt => {
+        const repoLink = opt.repo
+          ? `<a class="option-repo" href="${esc(opt.repo)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>`
+          : '';
+        return `
+          <div class="option" tabindex="0" role="link" data-url="${esc(opt.url)}">
+            <div class="option-header">
+              ${iconHtml(opt.icon)}
+              <div class="option-body">
+                <div class="option-top">
+                  <span class="option-name">${esc(opt.name)}</span>
+                  <svg class="option-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <p class="option-desc">${esc(opt.description)}</p>
+                <p class="option-maintainer">Maintained by ${esc(opt.maintainer)}</p>
+              </div>
+            </div>
+            ${repoLink ? `<div class="option-actions">${repoLink}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const heading = service.heading || `${service.name} is now community hosted`;
+      const optionsList = options.length
+        ? `<p class="options-label">Available options</p><div class="options">${optionsHtml}</div>`
+        : `<p class="description">No community options are available yet. Check back later.</p>`;
+
+      document.getElementById('content').innerHTML = `
+        <div>
+          <p class="service-label">${esc(service.name)}</p>
+          <h1>${esc(heading)}</h1>
+          <p class="description">${esc(service.description)}</p>
+          ${optionsList}
+        </div>
+      `;
+
+      document.querySelectorAll('.option[data-url]').forEach(card => {
+        function activate(e) {
+          if (e.target.closest('.option-repo')) return;
+          window.open(card.dataset.url, '_blank', 'noopener,noreferrer');
+        }
+        card.addEventListener('click', activate);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate(e);
+          }
+        });
+      });
+
+      if (footer) {
+        document.getElementById('footer-note').textContent = footer.note || '';
+      }
+    }
+
+    function esc(str) {
+      const el = document.createElement('span');
+      el.textContent = str || '';
+      return el.innerHTML;
+    }
+
+    init();
+  </script>
+</body>
+</html>
